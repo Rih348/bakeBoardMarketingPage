@@ -15,7 +15,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   /* Warm bakery look: butter-cream page, blush bands, rounded white cards, cherry-red buttons.
-     Order: header, hero (logo + promise), three feature cards, how it works, what's included, sign-up, footer. */
+     Order: header, hero (logo + promise), three feature cards, how it works, what's included, pricing calculator, sign-up, footer. */
   :root {
     --bg: #FFF7EA; --surface: #FFFFFF; --ink: #2F2A24; --muted: #5E554A;
     --line: #EAD9C2; --blush: #FBE1DA; --butter: #FBEACB;
@@ -40,14 +40,18 @@
 
   /* header */
   .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 20px; }
+  .top .links { display: flex; align-items: center; gap: 16px; }
   .lang { background: none; border: 0; color: var(--ink); font: inherit; font-weight: 500; padding: 10px 4px; cursor: pointer; }
   .lang:hover, .lang:focus-visible { text-decoration: underline; outline: none; }
+  .navl { font-weight: 500; text-decoration: none; padding: 10px 4px; }
+  .navl:hover, .navl:focus-visible { text-decoration: underline; outline: none; }
   .pill { display: inline-block; text-decoration: none; font-weight: 700; border-radius: 999px; }
   .pill.soft { background: var(--surface); padding: 12px 24px; box-shadow: 0 6px 18px rgba(120,80,40,.12); }
   .pill.main { background: var(--brand); color: var(--brand-ink); font-size: 19px; padding: 16px 36px; box-shadow: 0 10px 24px rgba(168,28,34,.25); }
   .pill:hover { filter: brightness(1.05); }
   .pill:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
   .under { font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--ink); padding-bottom: 2px; }
+  @media (max-width: 420px) { .top .links { gap: 10px; } .pill.soft { padding: 10px 16px; font-size: 15px; } .navl, .lang { font-size: 15px; } }
 
   /* hero */
   .hero { display: flex; flex-direction: column; align-items: center; gap: 26px; text-align: center; padding-block: 24px 72px; }
@@ -72,7 +76,7 @@
   .step { flex: 1 1 280px; background: var(--surface); border-radius: 32px; padding: 30px; box-shadow: var(--shadow); }
   .num { width: 56px; height: 56px; border-radius: 50%; background: var(--butter); display: grid; place-items: center; font-family: var(--display); font-weight: 800; font-size: 28px; }
   .step h3 { margin: 16px 0 4px; }
-  .inc { background: var(--butter); border-radius: 36px; padding: 48px 32px; margin-bottom: 72px; }
+  .inc { background: var(--butter); border-radius: 36px; padding: 48px 32px; margin-bottom: 0; }
   .inc h2 { font-size: clamp(28px, 3.6vw, 46px); margin-bottom: 28px; }
   .inc ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 16px 32px; font-weight: 500; font-size: 18px; }
   .inc li { flex: 1 1 280px; display: flex; align-items: center; gap: 12px; }
@@ -109,6 +113,63 @@
   .done h2 { font-size: 30px; }
   .done p { color: var(--muted); margin-top: 6px; }
 
+  /* pricing calculator (free tool; link straight to it with cloudbakeboard.com/#calc) */
+  .calc-head { text-align: center; max-width: 680px; margin: 0 auto 36px; }
+  .tag { display: inline-block; background: var(--blush); color: var(--brand); font-weight: 700; font-size: 14px; border-radius: 999px; padding: 6px 16px; margin-bottom: 14px; }
+  .calc-head p { color: var(--muted); font-size: 19px; margin-top: 10px; }
+  .calc { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+  .calc .calc-in { flex: 1 1 460px; display: grid; gap: 20px; }
+  .calc .res { flex: 1 1 340px; }
+  @media (min-width: 900px) { .calc .res { position: sticky; top: 20px; } }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 560px) { .two { grid-template-columns: 1fr; } }
+  .hint { color: var(--muted); font-size: 13px; margin-top: 4px; }
+  .group { border-top: 1px solid var(--line); padding-top: 20px; }
+  .group h3 { font-size: 18px; }
+  .ing { display: grid; gap: 10px; margin-top: 12px; }
+  .ing-row { display: grid; grid-template-columns: 1fr 120px 40px; gap: 8px; align-items: center; }
+  @media (max-width: 420px) { .ing-row { grid-template-columns: 1fr 96px 36px; } }
+  .x { width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--bg); color: var(--muted); font-size: 22px; line-height: 1; cursor: pointer; }
+  .x:hover, .x:focus-visible { color: var(--brand); outline: none; box-shadow: 0 0 0 2px var(--blush); }
+  .add { width: 100%; margin-top: 10px; background: none; border: 1px dashed var(--line); border-radius: 16px; padding: 10px; font: inherit; font-weight: 500; color: var(--brand); cursor: pointer; }
+  .add:hover, .add:focus-visible { border-color: var(--brand); outline: none; }
+  .pct { display: flex; align-items: center; gap: 10px; }
+  .pct input { max-width: 120px; }
+  .pct span { font-weight: 700; font-size: 20px; }
+  .chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; max-width: 360px; margin-top: 10px; }
+  .chip { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 6px 4px; font: inherit; font-weight: 500; cursor: pointer; }
+  /* phones: floating bar with the suggested price while the result card is off-screen */
+  .peek { position: fixed; bottom: 16px; inset-inline-start: 14px; inset-inline-end: 86px; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: var(--ink); color: #fff; border-radius: 999px; padding: 13px 20px; text-decoration: none; font-weight: 700; box-shadow: 0 10px 28px rgba(47,42,36,.3); }
+  .peek b { font-family: var(--display); font-size: 20px; line-height: 1; }
+  @media (min-width: 900px) { .peek { display: none !important; } }
+  .chip[aria-pressed=true] { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
+  .chip:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .res h3 { font-size: 18px; color: var(--muted); }
+  .price { font-family: var(--display); font-weight: 800; font-size: clamp(46px, 6vw, 64px); line-height: 1.15; color: var(--brand); margin-top: 8px; }
+  .price small { font-size: .42em; color: var(--ink); }
+  .nums { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 18px 0; }
+  .nums div { background: var(--bg); border-radius: 18px; padding: 12px 16px; }
+  .nums span { color: var(--muted); font-size: 14px; }
+  .nums b { display: block; font-size: 21px; }
+  .bar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: var(--bg); gap: 2px; }
+  .bar i { display: block; height: 100%; min-width: 3px; }
+  .legend { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 6px; font-size: 15px; }
+  .legend li { display: flex; align-items: center; gap: 8px; }
+  .legend .dot { flex: none; width: 11px; height: 11px; border-radius: 3px; }
+  .legend .v { margin-inline-start: auto; font-weight: 500; }
+  .verdict { margin-top: 16px; border-radius: 16px; padding: 12px 16px; font-weight: 500; font-size: 16px; }
+  .verdict.lose { background: #FBE3E1; color: var(--error); }
+  .verdict.low { background: var(--butter); color: #6B4400; }
+  .verdict.good { background: #E3F2E8; color: var(--ok); }
+  .empty { color: var(--muted); text-align: center; padding: 26px 8px; }
+  .share { width: 100%; margin-top: 16px; background: none; border: 1px solid #1FA855; color: #137A3D; border-radius: 999px; padding: 11px; font: inherit; font-weight: 700; cursor: pointer; }
+  .share:hover, .share:focus-visible { background: #EAF7EF; outline: none; }
+  .next { margin-top: 20px; background: var(--blush); border-radius: 22px; padding: 20px; text-align: center; }
+  .next p { margin-bottom: 14px; }
+  .next .pill.main { font-size: 17px; padding: 13px 28px; }
+  .note { font-size: 13px; color: var(--muted); text-align: center; margin-top: 12px; }
+
   footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-block: 36px 96px; color: var(--muted); font-size: 14px; }
   footer img { height: 44px; width: auto; display: block; }
 
@@ -125,7 +186,10 @@
 <body>
 
 <header class="wrap top">
-  <button class="lang" id="langBtn" type="button">English</button>
+  <div class="links">
+    <button class="lang" id="langBtn" type="button">English</button>
+    <a class="navl" href="#calc" data-t="cNav"></a>
+  </div>
   <a class="pill soft" href="#signup" data-t="cta"></a>
 </header>
 
@@ -172,6 +236,54 @@
       </ul>
     </section>
   </div>
+
+  <!-- Pricing calculator: a free tool for bakeries (shared in the workshop as cloudbakeboard.com/?src=workshop#calc) -->
+  <section class="wrap sec" id="calc">
+    <div class="calc-head">
+      <span class="tag" data-t="cTag"></span>
+      <h2 data-t="cTitle"></h2>
+      <p data-t="cLead"></p>
+    </div>
+    <div class="calc">
+      <div class="card calc-in">
+        <div class="two">
+          <div class="field"><label for="cProduct" data-t="cProduct"></label><input id="cProduct" type="text" maxlength="60"></div>
+          <div class="field"><label for="cCur" data-t="cCur"></label><select id="cCur"></select></div>
+        </div>
+        <div class="group">
+          <h3 data-t="cIngT"></h3>
+          <p class="hint" data-t="cIngH"></p>
+          <div class="field ing" id="ingList"></div>
+          <button type="button" class="add" id="addIng" data-t="cAdd"></button>
+        </div>
+        <div class="group two">
+          <div class="field"><label for="cPieces" data-t="cPieces"></label><input id="cPieces" type="text" inputmode="decimal" value="1"></div>
+          <div class="field"><label for="cPack"><span data-t="cPack"></span> <span class="cur"></span></label><input id="cPack" type="text" inputmode="decimal" placeholder="0"><p class="hint" data-t="cPackH"></p></div>
+        </div>
+        <div class="group two">
+          <div class="field"><label for="cHours" data-t="cHours"></label><input id="cHours" type="text" inputmode="decimal" placeholder="0"><p class="hint" data-t="cHoursH"></p></div>
+          <div class="field"><label for="cRate"><span data-t="cRate"></span> <span class="cur"></span></label><input id="cRate" type="text" inputmode="decimal" placeholder="0"><p class="hint" data-t="cRateH"></p></div>
+        </div>
+        <div class="group two">
+          <div class="field"><label for="cOther"><span data-t="cOther"></span> <span class="cur"></span></label><input id="cOther" type="text" inputmode="decimal" placeholder="0"><p class="hint" data-t="cOtherH"></p></div>
+          <div class="field"><label for="cCurrent"><span data-t="cCurrent"></span> <span class="cur"></span></label><input id="cCurrent" type="text" inputmode="decimal" placeholder="—"><p class="hint" data-t="cCurrentH"></p></div>
+        </div>
+        <div class="group field">
+          <label for="cProfit" data-t="cProfit"></label>
+          <div class="pct"><input id="cProfit" type="text" inputmode="decimal" value="30"><span>%</span></div>
+          <div class="chips" id="chips">
+            <button type="button" class="chip" data-v="20">20%</button>
+            <button type="button" class="chip" data-v="30">30%</button>
+            <button type="button" class="chip" data-v="40">40%</button>
+            <button type="button" class="chip" data-v="50">50%</button>
+          </div>
+          <p class="hint" data-t="cProfitH"></p>
+        </div>
+      </div>
+      <div class="card res" id="res" aria-live="polite"></div>
+    </div>
+    <a class="peek" id="peek" href="#res" hidden></a>
+  </section>
 
   <section class="band" id="signup">
     <div class="wrap signup">
@@ -266,6 +378,10 @@ const CONFIG = {
   WHATSAPP: "966564978418"
 };
 
+/* Where the visitor came from: add ?src=workshop (or any word) to links you share, e.g. cloudbakeboard.com/?src=workshop#calc.
+   It arrives with the sign-up as «المصدر». */
+const SRC = (() => { try { const q = new URLSearchParams(location.search); return (q.get("src") || q.get("utm_source") || "").slice(0, 40); } catch (e) { return ""; } })();
+
 const T = {
   ar: {
     lang: "English",
@@ -298,7 +414,34 @@ const T = {
     req: "حقل إلزامي", badPhone: "اكتب الرقم مع رمز الدولة، مثل ‎+966…",
     sending: "لحظة…", sendFail: "ما وصلنا طلبك، جرّب مرة ثانية.",
     okTitle: "وصلنا طلبك", okText: "فريقنا حيتواصل معاك قريب عبر الواتساب",
-    waBtn: "تواصل معنا واتساب", waAlt: "تبي تسأل قبل؟ كلمنا على الواتساب", waMsg: "السلام عليكم، حاب أعرف أكثر عن Bakeboard"
+    waBtn: "تواصل معنا واتساب", waAlt: "تبي تسأل قبل؟ كلمنا على الواتساب", waMsg: "السلام عليكم، حاب أعرف أكثر عن Bakeboard",
+
+    /* pricing calculator (gender-neutral wording, اللغة البيضاء) */
+    cNav: "حاسبة التسعير", cTag: "أداة مجانية",
+    cTitle: "بكم تبيع منتجك؟",
+    cLead: "حاسبة مجانية تجمع تكلفة المكونات والتغليف ووقتك، وتطلع لك سعر يغطي كل شي ويضمن لك ربح.",
+    cProduct: "اسم المنتج", cProductPh: "مثلًا: كيكة شوكولاتة", cCur: "العملة",
+    cIngT: "المكونات", cIngH: "تكلفة كل مكوّن حسب الكمية المستخدمة، مو سعر الكيس كامل.",
+    cIngName: "المكوّن", cIngCost: "التكلفة", cAdd: "+ مكوّن ثاني", cRemove: "حذف المكوّن",
+    cPieces: "كم قطعة تطلع من هذي الكمية؟",
+    cPack: "التغليف للقطعة", cPackH: "علبة، شريطة، ستيكر…",
+    cHours: "ساعات الشغل", cHoursH: "من التحضير لين التغليف",
+    cRate: "قيمة الساعة", cRateH: "وقتك له قيمة، وهو جزء من التكلفة",
+    cOther: "مصاريف ثانية", cOtherH: "كهرباء، غاز، أدوات… للكمية كلها",
+    cCurrent: "سعرك الحالي للقطعة", cCurrentH: "اختياري، عشان نقارن",
+    cProfit: "نسبة الربح فوق التكلفة", cProfitH: "تقدر تغيّرها وتشوف الفرق مباشرة.",
+    cResT: "النتيجة", cResFor: "سعر {p}", cPerPiece: "السعر المقترح للقطعة",
+    rCost: "التكلفة", rProfit: "ربحك",
+    leg_ing: "المكونات", leg_pack: "التغليف", leg_time: "وقتك", leg_other: "مصاريف ثانية", leg_profit: "الربح",
+    cEmpty: "النتيجة تظهر هنا أول ما تكتب تكلفة المكونات.",
+    vLose: "بسعرك الحالي فيه خسارة {x} في كل قطعة.",
+    vLow: "سعرك الحالي أقل من المقترح بـ {x}، وربحك فيه {y} بس للقطعة.",
+    vGood: "سعرك الحالي ممتاز، يغطي التكلفة وربحك فيه {y} للقطعة.",
+    cShare: "مشاركة النتيجة على الواتساب", shareDefault: "منتجي",
+    shareMsg: "حسبت سعر {p} 🎂\nالتكلفة: {c}\nالسعر المقترح: {s}\nالربح: {r}\n\nحاسبة التسعير المجانية من Bakeboard:",
+    cNext: "السعر جاهز؟ الخطوة الجاية إن الطلبات توصلك مرتّبة، من رابط باسم مخبزك بدل رسايل الخاص.",
+    cNextBtn: "حجز عرض تجريبي مجاني",
+    cNote: "الأرقام تقديرية، ومقارنتها بأسعار السوق في منطقتك تفيد."
   },
   en: {
     lang: "العربية",
@@ -335,7 +478,34 @@ const T = {
     req: "Required", badPhone: "Include the country code, e.g. +966…",
     sending: "Sending…", sendFail: "Couldn't send. Please try again.",
     okTitle: "Got it", okText: "We'll contact you on WhatsApp soon.",
-    waBtn: "Chat on WhatsApp", waAlt: "Questions first? Message us on WhatsApp", waMsg: "Hi, I'd like to know more about Bakeboard"
+    waBtn: "Chat on WhatsApp", waAlt: "Questions first? Message us on WhatsApp", waMsg: "Hi, I'd like to know more about Bakeboard",
+
+    /* pricing calculator */
+    cNav: "Pricing calculator", cTag: "Free tool",
+    cTitle: "What should you charge?",
+    cLead: "A free calculator that adds up ingredients, packaging and your time, and suggests a price that covers it all with a profit.",
+    cProduct: "Product name", cProductPh: "e.g. Chocolate cake", cCur: "Currency",
+    cIngT: "Ingredients", cIngH: "The cost of the amount you use, not the price of the whole bag.",
+    cIngName: "Ingredient", cIngCost: "Cost", cAdd: "+ Add ingredient", cRemove: "Remove ingredient",
+    cPieces: "How many pieces does this make?",
+    cPack: "Packaging per piece", cPackH: "Box, ribbon, sticker…",
+    cHours: "Hours of work", cHoursH: "From prep to packaging",
+    cRate: "Value of an hour", cRateH: "Your time is part of the cost",
+    cOther: "Other costs", cOtherH: "Electricity, gas, tools… for the whole batch",
+    cCurrent: "Your current price per piece", cCurrentH: "Optional, to compare",
+    cProfit: "Profit on top of cost", cProfitH: "Change it and see the difference right away.",
+    cResT: "Result", cResFor: "Price for {p}", cPerPiece: "Suggested price per piece",
+    rCost: "Cost", rProfit: "Your profit",
+    leg_ing: "Ingredients", leg_pack: "Packaging", leg_time: "Your time", leg_other: "Other costs", leg_profit: "Profit",
+    cEmpty: "Your result shows here as soon as you add ingredient costs.",
+    vLose: "At your current price you lose {x} on every piece.",
+    vLow: "Your current price is {x} below the suggestion, and you make only {y} a piece.",
+    vGood: "Your current price is good: it covers the cost and you make {y} a piece.",
+    cShare: "Share the result on WhatsApp", shareDefault: "my product",
+    shareMsg: "I priced {p} 🎂\nCost: {c}\nSuggested price: {s}\nProfit: {r}\n\nFree pricing calculator by Bakeboard:",
+    cNext: "Price sorted? Next: get your orders organised, from a link in your bakery's name instead of DMs.",
+    cNextBtn: "Book a free demo",
+    cNote: "These are estimates. It's worth comparing with prices in your area."
   }
 };
 
@@ -355,6 +525,7 @@ function applyLang() {
   document.getElementById("waBtn").title = d.waBtn;
   document.getElementById("waAlt").href = wa;
   document.getElementById("waHero").href = wa;
+  calcLang();
 }
 document.getElementById("langBtn").onclick = () => {
   lang = lang === "ar" ? "en" : "ar";
@@ -414,6 +585,8 @@ f.addEventListener("submit", async e => {
     "طلبات بالأسبوع": label(f.volume),
     "يحتاج مساعدة في": label(f.help),
     "اللغة": lang === "en" ? "English" : "عربي",
+    "المصدر": SRC || "مباشر",
+    "حاسبة التسعير": calcState.used ? "استخدمها" : "لا",
     _subject: "تسجيل جديد في Bakeboard: " + bakery,
     _gotcha: f.website.value   // Formspree's bot trap: filled = dropped as spam
   };
@@ -435,6 +608,171 @@ f.addEventListener("submit", async e => {
     go.disabled = false; go.textContent = T[lang].send;
   }
 });
+
+/* ---------- Pricing calculator ----------
+   Per piece: cost = (ingredients + other costs + hours × hourly value) ÷ pieces + packaging.
+   Suggested price = cost × (1 + profit %), rounded UP to a tidy amount (0.5 / 1 / 5, or 0.05 / 0.1 for 3-decimal currencies).
+   Inputs are kept in this browser (localStorage) so a visitor can come back to them. */
+const CUR = {
+  SAR: { ar: "ر.س", en: "SAR", nAr: "ريال سعودي", nEn: "Saudi riyal", d: 2 },
+  OMR: { ar: "ر.ع", en: "OMR", nAr: "ريال عماني", nEn: "Omani rial", d: 3 },
+  AED: { ar: "د.إ", en: "AED", nAr: "درهم إماراتي", nEn: "UAE dirham", d: 2 },
+  KWD: { ar: "د.ك", en: "KWD", nAr: "دينار كويتي", nEn: "Kuwaiti dinar", d: 3 },
+  BHD: { ar: "د.ب", en: "BHD", nAr: "دينار بحريني", nEn: "Bahraini dinar", d: 3 },
+  QAR: { ar: "ر.ق", en: "QAR", nAr: "ريال قطري", nEn: "Qatari riyal", d: 2 }
+};
+const PART_COLORS = { ing: "#A81C22", pack: "#E8A33D", time: "#7A4E2D", other: "#C9B79C", profit: "#2E7D4F" };
+const calcState = { used: false, price: 0, inputsOnScreen: false, resultOnScreen: false };
+const peek = document.getElementById("peek");
+function syncPeek() { peek.hidden = !(calcState.price > 0 && calcState.inputsOnScreen && !calcState.resultOnScreen); }
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    calcState[e.target.id === "res" ? "resultOnScreen" : "inputsOnScreen"] = e.isIntersecting;
+    syncPeek();
+  }), { threshold: 0.05 });
+  io.observe(document.querySelector("#calc .calc-in"));
+  io.observe(document.getElementById("res"));
+}
+const calcIn = {};
+["cProduct", "cPieces", "cPack", "cHours", "cRate", "cOther", "cCurrent", "cProfit"].forEach(id => calcIn[id] = document.getElementById(id));
+const ingList = document.getElementById("ingList"), resBox = document.getElementById("res"), curSel = document.getElementById("cCur");
+for (const k in CUR) { const o = document.createElement("option"); o.value = k; curSel.appendChild(o); }
+
+// Accepts Arabic/Persian digits and "٫" or "," as the decimal mark
+function num(v) {
+  const s = String(v).replace(/[٠-٩]/g, c => "٠١٢٣٤٥٦٧٨٩".indexOf(c)).replace(/[۰-۹]/g, c => "۰۱۲۳۴۵۶۷۸۹".indexOf(c))
+    .replace(/[٫,]/g, ".").replace(/[^\d.]/g, "");
+  const n = parseFloat(s);
+  return isFinite(n) && n > 0 ? n : 0;
+}
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+function money(x, withSym = true) {
+  const c = CUR[curSel.value];
+  const s = new Intl.NumberFormat("en", { minimumFractionDigits: 0, maximumFractionDigits: c.d }).format(Math.max(0, x));
+  return withSym ? s + " " + c[lang] : s;
+}
+
+function labelIngRow(row) {
+  const d = T[lang];
+  const n = row.querySelector(".iname"), c = row.querySelector(".icost");
+  n.placeholder = d.cIngName; n.setAttribute("aria-label", d.cIngName);
+  c.placeholder = d.cIngCost + " (" + CUR[curSel.value][lang] + ")"; c.setAttribute("aria-label", d.cIngCost);
+  row.querySelector(".x").setAttribute("aria-label", d.cRemove);
+}
+function addIngRow(name = "", cost = "") {
+  const row = document.createElement("div");
+  row.className = "ing-row";
+  row.innerHTML = '<input type="text" class="iname" maxlength="40"><input type="text" class="icost" inputmode="decimal"><button type="button" class="x">×</button>';
+  row.querySelector(".iname").value = name;
+  row.querySelector(".icost").value = cost;
+  ingList.appendChild(row);
+  labelIngRow(row);
+  return row;
+}
+
+function calcCompute() {
+  const v = k => num(calcIn[k].value);
+  let ing = 0;
+  ingList.querySelectorAll(".icost").forEach(i => ing += num(i.value));
+  const pieces = v("cPieces") || 1;
+  const p = { ing: ing / pieces, pack: v("cPack"), time: v("cHours") * v("cRate") / pieces, other: v("cOther") / pieces };
+  const cost = p.ing + p.pack + p.time + p.other;
+  if (cost <= 0) return null;
+  const raw = cost * (1 + v("cProfit") / 100);
+  const step = CUR[curSel.value].d === 3 ? (raw < 1 ? 0.05 : 0.1) : (raw < 10 ? 0.5 : raw < 100 ? 1 : 5);
+  const price = Math.round(Math.ceil(raw / step - 1e-9) * step * 1000) / 1000;
+  p.profit = price - cost;
+  return { p, cost, price, current: v("cCurrent") };
+}
+
+function calcRender() {
+  const d = T[lang], r = calcCompute(), product = calcIn.cProduct.value.trim();
+  const next = `<div class="next"><p>${d.cNext}</p><a class="pill main" href="#signup">${d.cNextBtn}</a></div><p class="note">${d.cNote}</p>`;
+  calcState.price = r ? r.price : 0;
+  syncPeek();
+  if (!r) { resBox.innerHTML = `<h3>${d.cResT}</h3><p class="empty">${d.cEmpty}</p>${next}`; return; }
+  calcState.used = true;
+  peek.innerHTML = `<span>${d.cPerPiece}</span><b>${money(r.price)}</b>`;
+  const parts = ["ing", "pack", "time", "other", "profit"].filter(k => r.p[k] > 0.0005);
+  const bar = parts.map(k => `<i style="width:${(r.p[k] / r.price * 100).toFixed(2)}%;background:${PART_COLORS[k]}"></i>`).join("");
+  const legend = parts.map(k => `<li><span class="dot" style="background:${PART_COLORS[k]}"></span>${d["leg_" + k]}<span class="v">${money(r.p[k])}</span></li>`).join("");
+  let verdict = "";
+  if (r.current > 0) {
+    const gain = r.current - r.cost;
+    if (gain < 0) verdict = `<p class="verdict lose">${d.vLose.replace("{x}", money(-gain))}</p>`;
+    else if (r.current < r.price) verdict = `<p class="verdict low">${d.vLow.replace("{x}", money(r.price - r.current)).replace("{y}", money(gain))}</p>`;
+    else verdict = `<p class="verdict good">${d.vGood.replace("{y}", money(gain))}</p>`;
+  }
+  resBox.innerHTML = `
+    <h3>${esc(product ? d.cResFor.replace("{p}", product) : d.cResT)}</h3>
+    <div class="price">${money(r.price, false)} <small>${CUR[curSel.value][lang]}</small></div>
+    <p class="muted">${d.cPerPiece}</p>
+    <div class="nums"><div><span>${d.rCost}</span><b>${money(r.cost)}</b></div><div><span>${d.rProfit}</span><b>${money(r.p.profit)}</b></div></div>
+    <div class="bar" aria-hidden="true">${bar}</div>
+    <ul class="legend">${legend}</ul>
+    ${verdict}
+    <button type="button" class="share" id="shareBtn">${d.cShare}</button>
+    ${next}`;
+}
+
+function calcLang() {
+  const d = T[lang], sym = CUR[curSel.value][lang];
+  [...curSel.options].forEach(o => { const c = CUR[o.value]; o.textContent = (lang === "ar" ? c.nAr : c.nEn) + " (" + c[lang] + ")"; });
+  document.querySelectorAll("#calc .cur").forEach(s => s.textContent = "(" + sym + ")");
+  calcIn.cProduct.placeholder = d.cProductPh;
+  [...ingList.children].forEach(labelIngRow);
+  calcRender();
+}
+function syncChips() {
+  const v = String(num(calcIn.cProfit.value));
+  document.querySelectorAll("#chips .chip").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === v));
+}
+function calcSave() {
+  try {
+    const s = { cur: curSel.value, ing: [...ingList.children].map(r => [r.querySelector(".iname").value, r.querySelector(".icost").value]) };
+    for (const k in calcIn) s[k] = calcIn[k].value;
+    localStorage.setItem("cbb_calc", JSON.stringify(s));
+  } catch (e) {}
+}
+function calcUpdate() { syncChips(); calcRender(); calcSave(); }
+
+ingList.addEventListener("input", calcUpdate);
+ingList.addEventListener("click", e => {
+  const x = e.target.closest(".x");
+  if (!x) return;
+  x.parentElement.remove();
+  if (!ingList.children.length) addIngRow();
+  calcUpdate();
+});
+document.getElementById("addIng").onclick = () => { addIngRow().querySelector(".iname").focus(); calcSave(); };
+Object.values(calcIn).forEach(el => el.addEventListener("input", calcUpdate));
+curSel.addEventListener("change", () => { calcLang(); calcSave(); });
+document.getElementById("chips").addEventListener("click", e => {
+  const b = e.target.closest(".chip");
+  if (!b) return;
+  calcIn.cProfit.value = b.dataset.v;
+  calcUpdate();
+});
+resBox.addEventListener("click", e => {
+  if (!e.target.closest("#shareBtn")) return;
+  const r = calcCompute();
+  if (!r) return;
+  const d = T[lang];
+  const msg = d.shareMsg.replace("{p}", calcIn.cProduct.value.trim() || d.shareDefault)
+    .replace("{c}", money(r.cost)).replace("{s}", money(r.price)).replace("{r}", money(r.p.profit))
+    + "\nhttps://cloudbakeboard.com/#calc";
+  window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank", "noopener");
+});
+
+(function calcInit() {
+  let s = null;
+  try { s = JSON.parse(localStorage.getItem("cbb_calc")); } catch (e) {}
+  if (s && CUR[s.cur]) curSel.value = s.cur;
+  if (s) for (const k in calcIn) if (typeof s[k] === "string") calcIn[k].value = s[k];
+  const rows = s && Array.isArray(s.ing) && s.ing.length ? s.ing : [["", ""], ["", ""], ["", ""]];
+  rows.forEach(([n, c]) => addIngRow(n, c));
+  syncChips();
+})();
 
 document.getElementById("yr").textContent = new Date().getFullYear();
 applyLang();
