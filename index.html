@@ -169,6 +169,42 @@
   .next p { margin-bottom: 14px; }
   .next .pill.main { font-size: 17px; padding: 13px 28px; }
   .note { font-size: 13px; color: var(--muted); text-align: center; margin-top: 12px; }
+  .acts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+  .acts .share { margin-top: 0; }
+  .pdf { background: var(--ink); color: #fff; border: 0; border-radius: 999px; padding: 12px; font: inherit; font-weight: 700; cursor: pointer; }
+  .pdf:hover, .pdf:focus-visible { filter: brightness(1.2); outline: none; }
+  .inapp { font-size: 13px; color: var(--muted); text-align: center; margin-top: 8px; }
+  @media (max-width: 380px) { .acts { grid-template-columns: 1fr; } }
+
+  /* PDF report: built from the calculator, printed with the browser's "Save as PDF" */
+  .report { display: none; }
+  @media print {
+    @page { size: A4; margin: 14mm; }
+    body { background: #fff; font-size: 13px; }
+    body > *:not(.report) { display: none !important; }
+    .report { display: block !important; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+  .report .rhead { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--line); padding-bottom: 12px; margin-bottom: 18px; }
+  .report .rhead img { height: 64px; width: auto; }
+  .report .rhead div { text-align: end; color: var(--muted); font-size: 12px; }
+  .report .rhead b { display: block; color: var(--ink); font-size: 15px; }
+  .report h1 { font-size: 26px; margin-bottom: 14px; }
+  .report .rbig { display: flex; gap: 10px; margin-bottom: 18px; }
+  .report .rbig div { flex: 1; background: var(--bg); border-radius: 12px; padding: 10px 14px; }
+  .report .rbig span { display: block; color: var(--muted); font-size: 12px; }
+  .report .rbig b { font-size: 18px; }
+  .report .rbig .main { background: var(--blush); }
+  .report .rbig .main b { font-size: 26px; color: var(--brand); }
+  .report h2 { font-family: var(--font); font-size: 15px; margin: 16px 0 6px; }
+  .report table { width: 100%; border-collapse: collapse; }
+  .report td { padding: 6px 4px; border-bottom: 1px solid var(--line); }
+  .report td:last-child { text-align: end; white-space: nowrap; }
+  .report tr.tot td { font-weight: 700; border-bottom: 0; }
+  .report .dot { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-inline-end: 6px; }
+  .report .verdict { font-size: 13px; }
+  .report .rfoot { margin-top: 22px; background: var(--butter); border-radius: 12px; padding: 12px 16px; text-align: center; }
+  .report .rfoot b { color: var(--brand); }
+  .report .note { text-align: start; }
 
   footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-block: 36px 96px; color: var(--muted); font-size: 14px; }
   footer img { height: 44px; width: auto; display: block; }
@@ -365,6 +401,8 @@
   </section>
 </main>
 
+<div class="report" id="report"></div>
+
 <a class="wa" id="waBtn" href="#" target="_blank" rel="noopener"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 8.6c.2-.5.5-.6.8-.6h.5l.9 2-.6.8c.4.9 1.2 1.7 2.1 2.1l.8-.6 2 .9v.5c0 .3-.1.6-.6.8-.9.4-2.5.1-4-1.4S8.6 9.5 9 8.6z" fill="currentColor" stroke-width="1"/></svg></a>
 
 <footer class="wrap"><img src="wordmark.png" width="864" height="746" alt="Bakeboard"><span>© <span id="yr"></span> Bakeboard · cloudbakeboard.com</span></footer>
@@ -437,11 +475,16 @@ const T = {
     vLose: "بسعرك الحالي فيه خسارة {x} في كل قطعة.",
     vLow: "سعرك الحالي أقل من المقترح بـ {x}، وربحك فيه {y} بس للقطعة.",
     vGood: "سعرك الحالي ممتاز، يغطي التكلفة وربحك فيه {y} للقطعة.",
-    cShare: "مشاركة النتيجة على الواتساب", shareDefault: "منتجي",
+    cShare: "مشاركة واتساب", shareDefault: "منتجي",
     shareMsg: "حسبت سعر {p} 🎂\nالتكلفة: {c}\nالسعر المقترح: {s}\nالربح: {r}\n\nحاسبة التسعير المجانية من Bakeboard:",
     cNext: "السعر جاهز؟ الخطوة الجاية إن الطلبات توصلك مرتّبة، من رابط باسم مخبزك بدل رسايل الخاص.",
     cNextBtn: "حجز عرض تجريبي مجاني",
-    cNote: "الأرقام تقديرية، ومقارنتها بأسعار السوق في منطقتك تفيد."
+    cNote: "الأرقام تقديرية، ومقارنتها بأسعار السوق في منطقتك تفيد.",
+    cPdf: "تحميل PDF", cInApp: "لتحميل الـ PDF، افتح الصفحة في متصفح الجوال (Safari أو Chrome).",
+    rTool: "حاسبة التسعير", rFile: "تسعير", rIngTotal: "مجموع المكونات", rUnnamed: "مكوّن",
+    rBatch: "الكمية تطلع {n} قطعة", rPerPieceT: "تكلفة القطعة الواحدة", rTimeD: "{h} ساعة × {r}",
+    rCostTot: "التكلفة", rProfitP: "الربح ({p}%)", rPrice: "السعر المقترح (مقرّب)", rCurrent: "سعرك الحالي",
+    rFoot: "طلبات مخبزك مرتّبة من رابط واحد باسمك مع Bakeboard. العرض التجريبي مجاني على"
   },
   en: {
     lang: "العربية",
@@ -501,11 +544,16 @@ const T = {
     vLose: "At your current price you lose {x} on every piece.",
     vLow: "Your current price is {x} below the suggestion, and you make only {y} a piece.",
     vGood: "Your current price is good: it covers the cost and you make {y} a piece.",
-    cShare: "Share the result on WhatsApp", shareDefault: "my product",
+    cShare: "Share on WhatsApp", shareDefault: "my product",
     shareMsg: "I priced {p} 🎂\nCost: {c}\nSuggested price: {s}\nProfit: {r}\n\nFree pricing calculator by Bakeboard:",
     cNext: "Price sorted? Next: get your orders organised, from a link in your bakery's name instead of DMs.",
     cNextBtn: "Book a free demo",
-    cNote: "These are estimates. It's worth comparing with prices in your area."
+    cNote: "These are estimates. It's worth comparing with prices in your area.",
+    cPdf: "Download PDF", cInApp: "To download the PDF, open this page in your phone's browser (Safari or Chrome).",
+    rTool: "Pricing calculator", rFile: "Pricing", rIngTotal: "Ingredients total", rUnnamed: "Ingredient",
+    rBatch: "This batch makes {n} pieces", rPerPieceT: "Cost per piece", rTimeD: "{h} hrs × {r}",
+    rCostTot: "Cost", rProfitP: "Profit ({p}%)", rPrice: "Suggested price (rounded)", rCurrent: "Your current price",
+    rFoot: "Organised bakery orders from one link in your name with Bakeboard. Free demo at"
   }
 };
 
@@ -586,7 +634,7 @@ f.addEventListener("submit", async e => {
     "يحتاج مساعدة في": label(f.help),
     "اللغة": lang === "en" ? "English" : "عربي",
     "المصدر": SRC || "مباشر",
-    "حاسبة التسعير": calcState.used ? "استخدمها" : "لا",
+    "حاسبة التسعير": calcState.pdf ? "استخدمها وحمّلت PDF" : calcState.used ? "استخدمها" : "لا",
     _subject: "تسجيل جديد في Bakeboard: " + bakery,
     _gotcha: f.website.value   // Formspree's bot trap: filled = dropped as spam
   };
@@ -711,7 +759,11 @@ function calcRender() {
     <div class="bar" aria-hidden="true">${bar}</div>
     <ul class="legend">${legend}</ul>
     ${verdict}
-    <button type="button" class="share" id="shareBtn">${d.cShare}</button>
+    <div class="acts">
+      <button type="button" class="pdf" id="pdfBtn">${d.cPdf}</button>
+      <button type="button" class="share" id="shareBtn">${d.cShare}</button>
+    </div>
+    ${IN_APP ? `<p class="inapp">${d.cInApp}</p>` : ""}
     ${next}`;
 }
 
@@ -753,7 +805,68 @@ document.getElementById("chips").addEventListener("click", e => {
   calcIn.cProfit.value = b.dataset.v;
   calcUpdate();
 });
+/* PDF: fill the hidden report and open the browser's print dialog ("Save as PDF").
+   Instagram/Facebook/TikTok in-app browsers can't print, so they get a hint to open the page in Safari/Chrome. */
+const IN_APP = /Instagram|FBAN|FBAV|TikTok|Snapchat|musical_ly/i.test(navigator.userAgent);
+function buildReport() {
+  const r = calcCompute();
+  if (!r) return false;
+  const d = T[lang], v = k => num(calcIn[k].value), product = calcIn.cProduct.value.trim();
+  const pieces = v("cPieces") || 1, row = (a, b, cls = "") => `<tr class="${cls}"><td>${a}</td><td>${b}</td></tr>`;
+  const dot = k => `<span class="dot" style="background:${PART_COLORS[k]}"></span>`;
+  const ings = [...ingList.children].map(x => [x.querySelector(".iname").value.trim(), num(x.querySelector(".icost").value)]).filter(([n, c]) => c > 0);
+  const date = new Date().toLocaleDateString(lang === "ar" ? "ar-SA-u-nu-latn-ca-gregory" : "en-GB", { year: "numeric", month: "long", day: "numeric" });
+  let verdict = "";
+  if (r.current > 0) {
+    const gain = r.current - r.cost;
+    verdict = gain < 0 ? `<p class="verdict lose">${d.vLose.replace("{x}", money(-gain))}</p>`
+      : r.current < r.price ? `<p class="verdict low">${d.vLow.replace("{x}", money(r.price - r.current)).replace("{y}", money(gain))}</p>`
+      : `<p class="verdict good">${d.vGood.replace("{y}", money(gain))}</p>`;
+  }
+  document.getElementById("report").innerHTML = `
+    <div class="rhead"><img src="wordmark.png" alt="Bakeboard"><div><b>${d.rTool}</b>${date}</div></div>
+    <h1>${esc(product ? d.cResFor.replace("{p}", product) : d.cResT)}</h1>
+    <div class="rbig">
+      <div class="main"><span>${d.cPerPiece}</span><b>${money(r.price)}</b></div>
+      <div><span>${d.rCost}</span><b>${money(r.cost)}</b></div>
+      <div><span>${d.rProfit}</span><b>${money(r.p.profit)}</b></div>
+    </div>
+    <h2>${d.cIngT}</h2>
+    <table>${ings.map(([n, c], i) => row(esc(n || d.rUnnamed + " " + (i + 1)), money(c))).join("")}
+      ${row(d.rIngTotal, money(r.p.ing * pieces), "tot")}</table>
+    <p class="muted">${d.rBatch.replace("{n}", pieces)}</p>
+    <h2>${d.rPerPieceT}</h2>
+    <table>
+      ${row(dot("ing") + d.leg_ing, money(r.p.ing))}
+      ${r.p.pack ? row(dot("pack") + d.leg_pack, money(r.p.pack)) : ""}
+      ${r.p.time ? row(dot("time") + d.leg_time + ` <span class="muted">(${d.rTimeD.replace("{h}", v("cHours")).replace("{r}", money(v("cRate")))} ÷ ${pieces})</span>`, money(r.p.time)) : ""}
+      ${r.p.other ? row(dot("other") + d.leg_other, money(r.p.other)) : ""}
+      ${row(d.rCostTot, money(r.cost), "tot")}
+      ${row(dot("profit") + d.rProfitP.replace("{p}", v("cProfit")), money(r.p.profit))}
+      ${row(d.rPrice, money(r.price), "tot")}
+      ${r.current > 0 ? row(d.rCurrent, money(r.current)) : ""}
+    </table>
+    ${verdict}
+    <div class="rfoot">${d.rFoot} <b>cloudbakeboard.com</b></div>
+    <p class="note">${d.cNote}</p>`;
+  return product;
+}
+function downloadPdf() {
+  const product = buildReport();
+  if (product === false) return;
+  calcState.pdf = true;
+  const title = document.title;
+  // The saved PDF's file name comes from the page title
+  document.title = "Bakeboard - " + T[lang].rFile + (product ? " - " + product : "");
+  const done = () => { document.title = title; window.removeEventListener("afterprint", done); };
+  window.addEventListener("afterprint", done);
+  const img = document.querySelector("#report img");
+  const go = () => window.print();
+  if (img.complete) go(); else { img.onload = img.onerror = go; }
+}
+
 resBox.addEventListener("click", e => {
+  if (e.target.closest("#pdfBtn")) { downloadPdf(); return; }
   if (!e.target.closest("#shareBtn")) return;
   const r = calcCompute();
   if (!r) return;
