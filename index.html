@@ -117,6 +117,8 @@
   .calc-head { text-align: center; max-width: 680px; margin: 0 auto 36px; }
   .tag { display: inline-block; background: var(--blush); color: var(--brand); font-weight: 700; font-size: 14px; border-radius: 999px; padding: 6px 16px; margin-bottom: 14px; }
   .calc-head p { color: var(--muted); font-size: 19px; margin-top: 10px; }
+  .demo { margin-top: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 10px 22px; font: inherit; font-weight: 700; color: var(--brand); cursor: pointer; box-shadow: 0 4px 14px rgba(120,80,40,.08); }
+  .demo:hover, .demo:focus-visible { border-color: var(--brand); outline: none; }
   .calc { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
   .calc .calc-in { flex: 1 1 460px; display: grid; gap: 20px; }
   .calc .res { flex: 1 1 340px; }
@@ -279,6 +281,7 @@
       <span class="tag" data-t="cTag"></span>
       <h2 data-t="cTitle"></h2>
       <p data-t="cLead"></p>
+      <button type="button" class="demo" id="demoBtn" data-t="cDemo"></button>
     </div>
     <div class="calc">
       <div class="card calc-in">
@@ -480,6 +483,8 @@ const T = {
     cNext: "السعر جاهز؟ الخطوة الجاية إن الطلبات توصلك مرتّبة، من رابط باسم مخبزك بدل رسايل الخاص.",
     cNextBtn: "حجز عرض تجريبي مجاني",
     cNote: "الأرقام تقديرية، ومقارنتها بأسعار السوق في منطقتك تفيد.",
+    cDemo: "تجربة بمثال جاهز", demoName: "كب كيك شوكولاتة",
+    demoIng: ["دقيق", "سكر", "بيض", "زبدة", "كاكاو", "شوكولاتة"],
     cPdf: "تحميل PDF", cInApp: "لتحميل الـ PDF، افتح الصفحة في متصفح الجوال (Safari أو Chrome).",
     rTool: "حاسبة التسعير", rFile: "تسعير", rIngTotal: "مجموع المكونات", rUnnamed: "مكوّن",
     rBatch: "الكمية تطلع {n} قطعة", rPerPieceT: "تكلفة القطعة الواحدة", rTimeD: "{h} ساعة × {r}",
@@ -549,6 +554,8 @@ const T = {
     cNext: "Price sorted? Next: get your orders organised, from a link in your bakery's name instead of DMs.",
     cNextBtn: "Book a free demo",
     cNote: "These are estimates. It's worth comparing with prices in your area.",
+    cDemo: "Try an example", demoName: "Chocolate cupcakes",
+    demoIng: ["Flour", "Sugar", "Eggs", "Butter", "Cocoa", "Chocolate"],
     cPdf: "Download PDF", cInApp: "To download the PDF, open this page in your phone's browser (Safari or Chrome).",
     rTool: "Pricing calculator", rFile: "Pricing", rIngTotal: "Ingredients total", rUnnamed: "Ingredient",
     rBatch: "This batch makes {n} pieces", rPerPieceT: "Cost per piece", rTimeD: "{h} hrs × {r}",
@@ -805,6 +812,24 @@ document.getElementById("chips").addEventListener("click", e => {
   calcIn.cProfit.value = b.dataset.v;
   calcUpdate();
 });
+/* Example data (12 chocolate cupcakes) so visitors and the workshop can see a full result and PDF in one tap.
+   Amounts are in riyals/dirhams; 3-decimal currencies (OMR, KWD, BHD) get a tenth of them. */
+document.getElementById("demoBtn").onclick = () => {
+  const d = T[lang], f = CUR[curSel.value].d === 3 ? 0.1 : 1, n = x => String(Math.round(x * f * 1000) / 1000);
+  ingList.innerHTML = "";
+  [4, 3, 6, 12, 8, 18].forEach((c, i) => addIngRow(d.demoIng[i], n(c)));
+  calcIn.cProduct.value = d.demoName;
+  calcIn.cPieces.value = "12";
+  calcIn.cPack.value = n(1.5);
+  calcIn.cHours.value = "1.5";
+  calcIn.cRate.value = n(20);
+  calcIn.cOther.value = n(6);
+  calcIn.cCurrent.value = n(8);
+  calcIn.cProfit.value = "40";
+  calcUpdate();
+  document.getElementById("res").scrollIntoView({ behavior: "smooth", block: "start" });
+};
+
 /* PDF: fill the hidden report and open the browser's print dialog ("Save as PDF").
    Instagram/Facebook/TikTok in-app browsers can't print, so they get a hint to open the page in Safari/Chrome. */
 const IN_APP = /Instagram|FBAN|FBAV|TikTok|Snapchat|musical_ly/i.test(navigator.userAgent);
