@@ -210,6 +210,21 @@
   .report .rfoot b { color: var(--brand); }
   .report .note { text-align: start; }
 
+
+  /* workshop announcement: slim strip above the header + a card after the hero (both link to workshop.html) */
+  .wstrip { display: block; background: #233024; color: #FFF7EA; text-align: center; text-decoration: none; font-weight: 500; font-size: 15px; padding: 10px 16px; }
+  .wstrip b { color: #FBEACB; }
+  .wstrip span { display: inline-block; margin-inline-start: 8px; background: var(--brand); color: #fff; border-radius: 999px; padding: 2px 12px; font-weight: 700; font-size: 13px; }
+  .wstrip:hover span { filter: brightness(1.08); }
+  .wstrip:focus-visible { outline: 3px solid var(--brand); outline-offset: -3px; }
+  .wcard { background: #233024; color: #FFF7EA; border-radius: 36px; padding: clamp(26px, 4vw, 44px); display: flex; flex-wrap: wrap; gap: 24px 36px; align-items: center; justify-content: space-between; margin-bottom: 64px; }
+  .wcard .wt { flex: 1 1 420px; }
+  .wcard .wtag { display: inline-block; background: var(--brand); color: #fff; font-weight: 700; font-size: 14px; border-radius: 999px; padding: 5px 16px; margin-bottom: 12px; }
+  .wcard h2 { font-size: clamp(28px, 3.6vw, 44px); line-height: 1.3; }
+  .wcard h2 em { display: inline-block; font-style: normal; background: #FBEACB; color: #233024; border-radius: 16px; padding: 4px 16px 10px; margin-top: 10px; line-height: 1.3; }
+  .wcard p { color: #DCE3D6; margin-top: 20px; font-size: 18px; }
+  .wcard .pill.main { background: #FBEACB; color: #233024; box-shadow: none; white-space: nowrap; }
+  .wcard .pill.main:focus-visible { outline: 3px solid #fff; }
   footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-block: 36px 96px; color: var(--muted); font-size: 14px; }
   footer img { height: 44px; width: auto; display: block; }
 
@@ -224,6 +239,8 @@
 </style>
 </head>
 <body>
+
+<a class="wstrip" href="workshop.html?src=home"><span data-t="wTag"></span> <b data-t="wStrip"></b></a>
 
 <header class="wrap top">
   <div class="links">
@@ -245,6 +262,17 @@
     <!-- To show a screenshot of the order board here: add the image file, set its src, remove "hidden", and add class "has-shot" to the section. -->
     <div class="frame" hidden><img src="" alt="" data-alt="alt2"></div>
   </section>
+
+  <div class="wrap">
+    <section class="wcard" aria-labelledby="wTitle">
+      <div class="wt">
+        <span class="wtag" data-t="wTag"></span>
+        <h2 id="wTitle"><span data-t="wTitle1"></span><br><em data-t="wTitle2"></em></h2>
+        <p data-t="wSub"></p>
+      </div>
+      <a class="pill main" href="workshop.html?src=home" data-t="wCta"></a>
+    </section>
+  </div>
 
   <section class="band">
     <div class="wrap row">
@@ -460,6 +488,9 @@ const T = {
     waBtn: "تواصل معنا واتساب", waAlt: "تبي تسأل قبل؟ كلمنا على الواتساب", waMsg: "السلام عليكم، حاب أعرف أكثر عن Bakeboard",
 
     /* pricing calculator (gender-neutral wording, اللغة البيضاء) */
+    wTag: "ورشة مجانية", wStrip: "التسويق والمبيعات مع متخصصة تسويق ←",
+    wTitle1: "ورشة التسويق والمبيعات", wTitle2: "لمشاريع المخبوزات",
+    wSub: "مع متخصصة في التسويق الرقمي. أونلاين ومجانية ومتاحة للجميع، وللحضور ملفات PDF تشمل نموذج تحليل SWOT ومواد الورشة.", wCta: "التسجيل في الورشة",
     cNav: "حاسبة التسعير", cTag: "أداة مجانية",
     cTitle: "بكم تبيع منتجك؟",
     cLead: "حاسبة مجانية تجمع تكلفة المكونات والتغليف ووقتك، وتطلع لك سعر يغطي كل شي ويضمن لك ربح.",
@@ -531,6 +562,9 @@ const T = {
     waBtn: "Chat on WhatsApp", waAlt: "Questions first? Message us on WhatsApp", waMsg: "Hi, I'd like to know more about Bakeboard",
 
     /* pricing calculator */
+    wTag: "Free workshop", wStrip: "Marketing and sales with a marketing specialist →",
+    wTitle1: "Marketing and sales workshop", wTitle2: "for bakery businesses",
+    wSub: "With a digital marketing specialist. Online, free and open to everyone, with PDF files for attendees: a SWOT analysis template and the workshop materials.", wCta: "Register for the workshop",
     cNav: "Pricing calculator", cTag: "Free tool",
     cTitle: "What should you charge?",
     cLead: "A free calculator that adds up ingredients, packaging and your time, and suggests a price that covers it all with a profit.",
